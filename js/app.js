@@ -396,24 +396,42 @@ function renderizarSecoes() {
       const btnFoto = document.createElement("button");
       btnFoto.type = "button";
       btnFoto.className = "btn btn-secundario btn-sm btn-foto";
-      btnFoto.textContent = "Foto avaria";
+      btnFoto.textContent = "Selecionar foto";
       btnFoto.hidden = item.status !== "Avaria";
       btnFoto.addEventListener("click", () => inputFoto.click());
 
-      inputFoto.addEventListener("change", async () => {
-        const arquivo = inputFoto.files && inputFoto.files[0];
+      const inputCamera = document.createElement("input");
+      inputCamera.type = "file";
+      inputCamera.accept = "image/*";
+      inputCamera.setAttribute("capture", "environment");
+      inputCamera.className = "no-print";
+      inputCamera.style.display = "none";
+
+      const btnCamera = document.createElement("button");
+      btnCamera.type = "button";
+      btnCamera.className = "btn btn-secundario btn-sm btn-foto";
+      btnCamera.textContent = "Tirar foto";
+      btnCamera.hidden = item.status !== "Avaria";
+      btnCamera.addEventListener("click", () => inputCamera.click());
+
+      const anexarFoto = async (input) => {
+        const arquivo = input.files && input.files[0];
         if (!arquivo) return;
         await salvarFotoItem(item.id, arquivo);
         item.temFoto = true;
         salvarEstado();
         await renderizarFotoNoBloco(item, fotoBox);
-        inputFoto.value = "";
-      });
+        input.value = "";
+      };
+
+      inputFoto.addEventListener("change", () => anexarFoto(inputFoto));
+      inputCamera.addEventListener("change", () => anexarFoto(inputCamera));
 
       select.addEventListener("change", () => {
         item.status = select.value;
         select.dataset.status = select.value;
         btnFoto.hidden = item.status !== "Avaria";
+        btnCamera.hidden = item.status !== "Avaria";
         sincronizarCondicaoEntrega();
         salvarEstado();
       });
@@ -435,7 +453,7 @@ function renderizarSecoes() {
 
       const acoes = document.createElement("div");
       acoes.className = "item-acoes";
-      acoes.append(btnFoto, btnRemover, inputFoto);
+      acoes.append(btnFoto, btnCamera, btnRemover, inputFoto, inputCamera);
 
       linha.append(nomeEl, select, obsInput, acoes);
       bloco.append(linha, fotoBox);
