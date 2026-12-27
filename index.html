@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cautelinha — Vistoria de Imóveis</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="container">
+        <div class="topo-header">
+          <div>
+            <h1 class="titulo-site">
+              <span class="titulo-site-cau">CAU</span><span>TELINHA</span>
+            </h1>
+            <p class="descricao-site">
+              Checklist objetivo para vistoria de entrada, saída ou compra de
+              imóveis, com salvamento automático no navegador, fotos em
+              IndexedDB e exportação limpa em PDF.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="painel" aria-labelledby="titulo-dados">
+        <h2 id="titulo-dados">Dados do Imóvel</h2>
+        <div class="grid-form">
+          <label>
+            Tipo de vistoria
+            <select id="tipo-vistoria">
+              <option value="Entrada">Entrada</option>
+              <option value="Saída">Saída</option>
+              <option value="Compra / Cautelar">Compra / Cautelar</option>
+            </select>
+          </label>
+          <label>
+            Data
+            <input type="date" id="data-vistoria" />
+          </label>
+          <label class="col-2">
+            Endereço / Edifício
+            <input
+              type="text"
+              id="endereco"
+              placeholder="Ex.: Rua Vergueiro, 1200 — Ed. Solar"
+            />
+          </label>
+          <label>
+            Unidade / Bloco
+            <input
+              type="text"
+              id="unidade"
+              placeholder="Ex.: Apto 82, Bloco B"
+            />
+          </label>
+          <label>
+            Responsável pela vistoria
+            <input
+              type="text"
+              id="responsavel"
+              placeholder="Nome do vistoriador"
+            />
+          </label>
+          <label>
+            Locador / Proprietário
+            <input type="text" id="proprietario" placeholder="Nome completo" />
+          </label>
+          <label>
+            Locatário / Comprador
+            <input type="text" id="inquilino" placeholder="Nome completo" />
+          </label>
+        </div>
+      </section>
+
+      <div id="secoes-container"></div>
+
+      <section class="painel" aria-labelledby="titulo-encerramento">
+        <h2 id="titulo-encerramento">
+          Medidores, Chaves, Acessos e Encerramento
+        </h2>
+
+        <div class="grid-form">
+          <label>
+            Hidrômetro (matrícula / leitura)
+            <input
+              type="text"
+              id="hidrometro"
+              placeholder="Ex.: Nº 9821 / 00412,3 m³"
+              required
+            />
+          </label>
+          <label>
+            Medidor de Luz (instalação / leitura)
+            <input
+              type="text"
+              id="medidor-luz"
+              placeholder="Ex.: UC 441209 / 12840 kWh"
+              required
+            />
+          </label>
+          <label>
+            Gás (medidor / leitura)
+            <input
+              type="text"
+              id="medidor-gas"
+              placeholder="Ex.: Nº 3104 / 00215 m³"
+              required
+            />
+          </label>
+          <label>
+            Número de chaves entregues
+            <input
+              type="number"
+              min="0"
+              id="qtd-chaves"
+              placeholder="Ex.: 4"
+              required
+            />
+          </label>
+          <label>
+            Tags / controles de garagem
+            <input
+              type="number"
+              min="0"
+              step="1"
+              id="tags-garagem"
+              placeholder="Ex.: 2"
+              required
+            />
+          </label>
+          <label class="col-2">
+            Pendências, inventário de itens fixos e observações finais
+            <textarea
+              id="observacoes-gerais"
+              rows="4"
+              placeholder="Ex.: Registro de disjuntores, condições de móveis embutidos, combinados de reparo..."
+              required
+            ></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="resumo resumo-final" aria-label="Resumo da vistoria">
+        <div class="card-resumo">
+          <span class="label">Total</span>
+          <strong id="count-total">0</strong>
+        </div>
+        <div class="card-resumo ok">
+          <span class="label">OK</span>
+          <strong id="count-ok">0</strong>
+        </div>
+        <div class="card-resumo atencao">
+          <span class="label">Atenção</span>
+          <strong id="count-atencao">0</strong>
+        </div>
+        <div class="card-resumo avaria">
+          <span class="label">Avaria</span>
+          <strong id="count-avaria">0</strong>
+        </div>
+      </section>
+
+      <section
+        class="painel painel-condicao no-print"
+        aria-labelledby="titulo-condicao-entrega"
+      >
+        <h2 id="titulo-condicao-entrega">Condição Geral da Vistoria</h2>
+        <label for="condicao-entrega">Selecione a condição da vistoria</label>
+        <select id="condicao-entrega" required>
+          <option value="Aprovada sem ressalvas">Aprovada sem ressalvas</option>
+          <option value="Aprovada com ressalvas">Aprovada com ressalvas</option>
+          <option value="Pendente de correção">Pendente de correção</option>
+        </select>
+      </section>
+
+      <div class="finalizar-vistoria no-print">
+        <button type="button" id="btn-pdf" class="btn btn-finalizar">
+          Você terminou sua vistoria, clique aqui para gerar o PDF / imprimir
+        </button>
+        <button type="button" id="btn-reset" class="btn btn-perigo">
+          Limpar Dados
+        </button>
+      </div>
+    </main>
+
+    <section class="pagina-encerramento only-print" aria-label="Encerramento">
+      <section class="painel" aria-labelledby="titulo-resumo-avarias">
+        <h2 id="titulo-resumo-avarias">Resumo das avarias</h2>
+        <ul id="resumo-avarias-lista"></ul>
+      </section>
+
+      <section
+        class="painel painel-condicao"
+        aria-labelledby="titulo-condicao-impressao"
+      >
+        <h2 id="titulo-condicao-impressao">Condição geral da vistoria</h2>
+        <p id="condicao-entrega-impressao"></p>
+      </section>
+
+      <section
+        class="painel assinaturas only-print"
+        aria-labelledby="titulo-assinaturas"
+      >
+        <h2 id="titulo-assinaturas">Assinaturas</h2>
+        <div class="linha-assinatura">
+          <span>Responsável / Vistoriador</span>
+        </div>
+        <div class="linha-assinatura">
+          <span>Proprietário / Locador</span>
+        </div>
+        <div class="linha-assinatura">
+          <span>Inquilino / Comprador</span>
+        </div>
+      </section>
+    </section>
+
+    <footer class="rodape">
+      <div class="container rodape-conteudo">
+        <span
+          >Cautelinha - Vistoria de Imóveis — Desenvolvido por Paulinho
+          Bort</span
+        >
+        <nav class="rodape-links" aria-label="Links de contato e portfólio">
+          <a
+            href="https://www.linkedin.com/in/paulo-bort"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+          <a
+            href="https://github.com/paulinhobort"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://wa.me/5511956547947"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-button"
+            >WhatsApp</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <dialog id="modal-confirmar" class="modal">
+      <form method="dialog" class="modal-box">
+        <h3>Limpar todos os dados?</h3>
+        <p>
+          Isso removerá a vistoria atual, as fotos salvas e restaurará o
+          checklist padrão.
+        </p>
+        <div class="modal-acoes">
+          <button
+            type="button"
+            id="btn-cancelar-reset"
+            class="btn btn-secundario"
+          >
+            Cancelar
+          </button>
+          <button type="button" id="btn-confirmar-reset" class="btn btn-perigo">
+            Confirmar limpeza
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
