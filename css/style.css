@@ -234,6 +234,11 @@ label {
   color: var(--texto-forte);
 }
 
+.obrigatorio {
+  color: #dc2626;
+  font-weight: 800;
+}
+
 input,
 select,
 textarea {

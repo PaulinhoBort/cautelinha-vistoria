@@ -62,6 +62,14 @@ const STATUS_OPCOES = ["OK", "Atenção", "Avaria"];
 let dbPromise = null;
 const urlCache = new Map();
 
+function obterDataHoje() {
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+  const dia = String(hoje.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
 function abrirBancoFotos() {
   if (dbPromise) return dbPromise;
   dbPromise = new Promise((resolve, reject) => {
@@ -128,11 +136,10 @@ async function limparTodasFotos() {
 }
 
 function criarEstadoInicial() {
-  const hoje = new Date().toISOString().split("T")[0];
   return {
     dados: {
       tipo: "Entrada",
-      data: hoje,
+      data: obterDataHoje(),
       endereco: "",
       unidade: "",
       responsavel: "",
@@ -279,7 +286,12 @@ function prepararConteudoImpressao() {
 
 function preencherCamposGerais() {
   document.getElementById("tipo-vistoria").value = estado.dados.tipo;
-  document.getElementById("data-vistoria").value = estado.dados.data;
+  const campoData = document.getElementById("data-vistoria");
+  const hoje = obterDataHoje();
+  campoData.min = hoje;
+  campoData.value =
+    !estado.dados.data || estado.dados.data < hoje ? hoje : estado.dados.data;
+  estado.dados.data = campoData.value;
   document.getElementById("endereco").value = estado.dados.endereco;
   document.getElementById("unidade").value = estado.dados.unidade;
   document.getElementById("responsavel").value = estado.dados.responsavel;
@@ -522,6 +534,14 @@ function vincularEventos() {
     const evento =
       el.tagName === "SELECT" || el.type === "date" ? "change" : "input";
     el.addEventListener(evento, () => {
+      if (el.type === "date") {
+        const hoje = obterDataHoje();
+        el.min = hoje;
+        if (el.value && el.value < hoje) {
+          el.value = hoje;
+          el.reportValidity();
+        }
+      }
       estado.dados[chave] = el.value;
       salvarEstado();
     });

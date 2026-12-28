@@ -84,7 +84,7 @@
 
         <div class="grid-form">
           <label>
-            Hidrômetro (matrícula / leitura)
+            <span>Hidrômetro (matrícula / leitura) <span class="obrigatorio" aria-hidden="true">*</span></span>
             <input
               type="text"
               id="hidrometro"
@@ -93,7 +93,7 @@
             />
           </label>
           <label>
-            Medidor de Luz (instalação / leitura)
+            <span>Medidor de Luz (instalação / leitura) <span class="obrigatorio" aria-hidden="true">*</span></span>
             <input
               type="text"
               id="medidor-luz"
@@ -102,7 +102,7 @@
             />
           </label>
           <label>
-            Gás (medidor / leitura)
+            <span>Gás (medidor / leitura) <span class="obrigatorio" aria-hidden="true">*</span></span>
             <input
               type="text"
               id="medidor-gas"
@@ -111,7 +111,7 @@
             />
           </label>
           <label>
-            Número de chaves entregues
+            <span>Número de chaves entregues <span class="obrigatorio" aria-hidden="true">*</span></span>
             <input
               type="number"
               min="0"
@@ -121,7 +121,7 @@
             />
           </label>
           <label>
-            Tags / controles de garagem
+            <span>Tags / controles de garagem <span class="obrigatorio" aria-hidden="true">*</span></span>
             <input
               type="number"
               min="0"
@@ -132,7 +132,7 @@
             />
           </label>
           <label class="col-2">
-            Pendências, inventário de itens fixos e observações finais
+            <span>Pendências, inventário de itens fixos e observações finais <span class="obrigatorio" aria-hidden="true">*</span></span>
             <textarea
               id="observacoes-gerais"
               rows="4"
@@ -167,7 +167,9 @@
         aria-labelledby="titulo-condicao-entrega"
       >
         <h2 id="titulo-condicao-entrega">Condição Geral da Vistoria</h2>
-        <label for="condicao-entrega">Selecione a condição da vistoria</label>
+        <label for="condicao-entrega">
+          <span>Selecione a condição da vistoria <span class="obrigatorio" aria-hidden="true">*</span></span>
+        </label>
         <select id="condicao-entrega" required>
           <option value="Aprovada sem ressalvas">Aprovada sem ressalvas</option>
           <option value="Aprovada com ressalvas">Aprovada com ressalvas</option>
